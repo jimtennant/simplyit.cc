@@ -361,26 +361,33 @@ h3 {
 
 .service-row {
   display: grid;
-  grid-template-columns: 70px minmax(220px, 0.75fr) minmax(300px, 1fr);
-  gap: 2rem;
-  padding-block: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: clamp(1rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
   border-bottom: 1px solid var(--line);
 }
 
-.service-number {
-  color: var(--blue-dark);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+.service-featured {
+  background: var(--surface);
+}
+
+.service-featured h3 {
+  font-size: clamp(1.65rem, 3.5vw, 2.5rem);
 }
 
 .service-row h3,
-.service-row p {
+.service-row > p {
   margin-bottom: 0;
 }
 
-.service-row > p:last-child {
+.service-row p,
+.service-row ul {
   color: var(--ink-soft);
+}
+
+.service-featured ul {
+  padding-inline-start: 1.25rem;
+  margin: 0 0 0.75rem;
 }
 
 .approach {
@@ -584,12 +591,7 @@ h3 {
   }
 
   .service-row {
-    grid-template-columns: 42px 1fr;
-    gap: 0.6rem 1rem;
-  }
-
-  .service-row > p:last-child {
-    grid-column: 2;
+    grid-template-columns: 1fr;
   }
 
   .approach-grid {
@@ -633,14 +635,6 @@ h3 {
 
   .intro-panel {
     margin-top: 0.5rem;
-  }
-
-  .service-row {
-    grid-template-columns: 1fr;
-  }
-
-  .service-row > p:last-child {
-    grid-column: 1;
   }
 
   .principles article {
