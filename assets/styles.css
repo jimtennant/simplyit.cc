@@ -380,6 +380,13 @@ h3 {
   margin-bottom: 0;
 }
 
+.service-photo {
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border-radius: 8px;
+}
+
 .service-row p,
 .service-row ul {
   color: var(--ink-soft);
@@ -465,29 +472,89 @@ h3 {
 
 .contact-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.65fr);
-  align-items: end;
-  gap: clamp(2.5rem, 8vw, 7rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
 
 .contact h2 {
   max-width: 14ch;
-  margin-bottom: 0;
 }
 
-.contact-action p {
-  color: #e2f0ff;
-  font-size: 1.05rem;
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  text-underline-offset: 0.2em;
 }
 
-.button-light {
+.contact-form {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
   color: var(--ink);
   background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.button-light:hover {
-  color: var(--white);
-  background: var(--ink);
+.contact-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-field-wide {
+  grid-column: 1 / -1;
+}
+
+.contact-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 650;
+}
+
+.contact-field label span {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.contact-field input,
+.contact-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+}
+
+.contact-field :is(input, textarea):focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 2px;
+}
+
+.contact-field textarea {
+  resize: vertical;
+}
+
+.contact-form button:disabled {
+  color: var(--ink-soft);
+  background: var(--blue-pale);
+  transform: none;
+}
+
+.contact-status {
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+}
+
+.contact-status:empty {
+  margin: 0;
 }
 
 .site-footer {
@@ -597,10 +664,6 @@ h3 {
   .approach-grid {
     gap: 3.5rem;
   }
-
-  .contact-inner {
-    align-items: start;
-  }
 }
 
 @media (max-width: 520px) {
@@ -635,6 +698,10 @@ h3 {
 
   .intro-panel {
     margin-top: 0.5rem;
+  }
+
+  .contact-form-fields {
+    grid-template-columns: 1fr;
   }
 
   .principles article {

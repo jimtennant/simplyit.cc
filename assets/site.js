@@ -45,4 +45,36 @@
 
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const contactForm = document.querySelector('[data-contact-form]');
+  if (!contactForm) return;
+
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const contactStatus = contactForm.querySelector('[data-contact-status]');
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitButton.disabled) return;
+
+    submitButton.disabled = true;
+    contactStatus.textContent = 'Sending your message…';
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: contactForm.method,
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok || (await response.json()).ok !== true) {
+        throw new Error('Contact form submission failed');
+      }
+
+      contactForm.reset();
+      contactStatus.textContent = 'Thanks. We received your message.';
+    } catch {
+      contactStatus.textContent = 'Your message couldn’t be sent. Try again or email hello@simplyit.cc.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 })();
