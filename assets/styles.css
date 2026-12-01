@@ -483,6 +483,11 @@ h3 {
   text-underline-offset: 0.2em;
 }
 
+.contact-hours {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+}
+
 .contact-form-fields {
   display: grid;
   gap: 1.15rem;
