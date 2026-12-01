@@ -39,6 +39,23 @@
     });
   }
 
+  document.querySelectorAll('a[href="#services"], a[href="#contact"]').forEach((link) => {
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
+
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      if (window.location.hash) {
+        history.replaceState(history.state, '', window.location.pathname + window.location.search);
+      }
+      section.focus({ preventScroll: true });
+      section.scrollIntoView();
+    });
+  });
+
   const updateHeader = () => {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
   };
