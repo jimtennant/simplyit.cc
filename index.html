@@ -68,7 +68,10 @@
 
         <div class="service-list">
           <article class="service-row service-featured">
-            <h3>Security camera installation</h3>
+            <div>
+              <h3>Security camera installation</h3>
+              <img class="service-photo" src="assets/security-cameras.jpg" width="1024" height="768" alt="Two outdoor security cameras mounted side by side on a brick wall" loading="lazy" decoding="async">
+            </div>
             <div>
               <p>Need a camera at the back door, a better view of the parking lot, or help with a system that keeps dropping offline? We can install cameras at your home or business, or troubleshoot the system you already have.</p>
               <ul>
@@ -81,12 +84,18 @@
           </article>
 
           <article class="service-row">
-            <h3>Network setup and administration</h3>
+            <div>
+              <h3>Network setup and administration</h3>
+              <img class="service-photo" src="assets/networking.jpg" width="1024" height="681" alt="Blue Ethernet cables plugged into a network switch" loading="lazy" decoding="async">
+            </div>
             <p>We set up and manage business Wi-Fi, switches, and firewalls. We can get a new office online, track down a Wi-Fi dead spot, or give guests and cameras their own networks.</p>
           </article>
 
           <article class="service-row">
-            <h3>IT support for small businesses</h3>
+            <div>
+              <h3>IT support for small businesses</h3>
+              <img class="service-photo" src="assets/it-support.jpg" width="1024" height="683" alt="Laptop and headset on an office desk" loading="lazy" decoding="async">
+            </div>
             <p>We help with everyday problems like a computer that won’t connect or an employee who can’t sign in. We can also set up laptops and accounts for new hires, review backups, and keep software up to date.</p>
           </article>
         </div>
@@ -98,12 +107,33 @@
         <div>
           <p class="eyebrow">Get in touch</p>
           <h2 id="contact-title">Start a conversation with SimplyIT.</h2>
+          <p class="contact-links">
+            <a href="mailto:hello@simplyit.cc?subject=SimplyIT%20inquiry">hello@simplyit.cc</a>
+            <a href="tel:734-263-1594">734-263-1594</a>
+          </p>
         </div>
-        <div class="contact-action">
-          <p>For inquiries, contact SimplyIT by email or by phone.</p>
-          <a class="button button-light" href="mailto:hello@simplyit.cc?subject=SimplyIT%20inquiry">hello@simplyit.cc</a>
-          <a class="button button-light" href="tel:734-263-1594">734-263-1594</a>
-        </div>
+        <form class="contact-form" action="https://formspree.io/f/xkjrdgzy" method="post" aria-labelledby="contact-title" data-contact-form>
+          <div class="contact-form-fields">
+            <div class="contact-field">
+              <label for="contact-name">Name <span aria-hidden="true">(required)</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="contact-field">
+              <label for="contact-company">Company name <span>(optional)</span></label>
+              <input id="contact-company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="contact-field contact-field-wide">
+              <label for="contact-email">Email <span aria-hidden="true">(required)</span></label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="contact-field contact-field-wide">
+              <label for="contact-message">Message <span aria-hidden="true">(required)</span></label>
+              <textarea id="contact-message" name="message" rows="5" required></textarea>
+            </div>
+          </div>
+          <button class="button button-primary" type="submit">Send message</button>
+          <p class="contact-status" role="status" data-contact-status></p>
+        </form>
       </div>
     </section>
   </main>

@@ -22,6 +22,12 @@ Open `http://localhost:8000/` in a browser.
 
 The source logo supplied for the project was not modified; optimized derivatives are stored in `assets/`.
 
+## Contact form email delivery
+
+GitHub Pages serves the contact form. It posts to the [Formspree](https://help.formspree.io/articles/building-your-form/building-an-html-form) endpoint in `index.html`, and `assets/site.js` shows the result on the same page. The endpoint is public and requires no API key.
+
+In Formspree, verify `hello@simplyit.cc` under **Account → Linked Emails** and select it as the notification recipient in the form's **Workflow → Email** settings. After publishing, submit a test with Company name blank. Confirm that the page shows the success message, the notification arrives at `hello@simplyit.cc`, and replying addresses the submitted email.
+
 ## GitHub Pages setup
 
 Before activating GitHub Pages, the owner should review and confirm all page copy and confirm that `hello@simplyit.cc` is the intended contact address. The repository does not provision or verify that mailbox.
